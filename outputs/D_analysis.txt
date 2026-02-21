@@ -1,0 +1,33 @@
+
+PART D — Analysis (Word2Vec vs TF-IDF)
+=================================================================
+
+Best overall method : TF-IDF + Logistic Regression
+  Accuracy=0.9815  Precision=0.9825
+  Recall=0.9815      F1=0.9815
+
+Key observations:
+1. TF-IDF + Logistic Regression provides a strong bag-of-words baseline
+   because it captures exact term frequencies with high dimensionality
+   (10,000 n-gram features), making it very discriminative for topic
+   classification where vocabulary strongly differs across categories.
+
+2. Word2Vec (simple average) tends to underperform TF-IDF on multi-class
+   topic tasks because averaging loses word-order and document-length
+   information, collapsing all semantic content into a single 200-d vector.
+
+3. TF-IDF-weighted Word2Vec improves over simple averaging by up-weighting
+   rare, informative words (low document frequency) and down-weighting
+   common words — partially bridging the gap with the TF-IDF baseline.
+
+4. LinearSVC on weighted embeddings often matches or beats Logistic
+   Regression because it finds a maximum-margin hyperplane directly in
+   the embedding space, which is better suited to dense, continuous inputs.
+
+5. Naive Bayes assumes feature independence and non-negative inputs; it
+   works well with sparse TF-IDF but may lag LR with richer feature sets.
+
+6. For downstream NLP tasks (semantic similarity, transfer learning),
+   Word2Vec embeddings are preferable. For pure classification accuracy
+   on keyword-rich corpora, TF-IDF remains a competitive baseline.
+=================================================================
